@@ -35,6 +35,11 @@ connections, send an email you approve from your own Gmail, and read your conver
 Then run `/mcp`, select **polaris**, and sign in. Start a new session
 afterward.
 
+New tools and behavior arrive from the server on their own. To keep the
+plugin itself current, turn on auto-update for the marketplace (`/plugin`,
+**Marketplaces**, select **orbit**), or update by hand with
+`claude plugin update polaris@orbit`.
+
 ### Codex CLI
 
 ```bash
@@ -42,6 +47,8 @@ codex plugin marketplace add talentpluto/orbit-mcp
 codex plugin add polaris@orbit
 codex mcp login polaris
 ```
+
+To refresh the marketplace later: `codex plugin marketplace upgrade orbit`.
 
 ### Codex desktop
 

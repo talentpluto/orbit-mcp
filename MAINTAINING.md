@@ -11,10 +11,29 @@ packaging and authentication for maintainers.
   `plugins/polaris/.claude-plugin/plugin.json`. Its inline MCP config uses the
   same OAuth scopes and intentionally omits the Codex-only OAuth
   compatibility header.
-- Guidance in `plugins/polaris/skills` is shared by both clients.
+- The skill in `plugins/polaris/skills` is shared by both clients.
 
 Keep the two plugin manifests' name, version and server URL in sync, and bump
-the version when the skill or manifests change.
+the version in both whenever the skill or manifests change: a set version is
+how Claude Code detects an update, so a change without a bump reaches nobody.
+(Claude Code would follow commits if the version were left out; Codex's docs
+do not say what it does without one, so both keep it.)
+
+## Guidance lives on the server
+
+How an agent should work with Polaris (which tools, how to search, how to
+show people, what needs the member's say-so) is said once, by the server: its
+instructions (`lib/mcp/orbit/instructions.ts` in the webapp) and each tool's
+description. Every host gets those at connect time and they change at every
+deploy. The skill here is a copy on each member's machine that changes only
+when their client updates the plugin, which for a third-party marketplace is
+off by default. So the skill says only when to use Polaris and that the
+connector is the contract; it names no tools, parameters or steps.
+
+To change what agents do, change the server. Do not add guidance to
+`SKILL.md`. `scripts/check-skill.sh` (run by the **Check skill** workflow on
+every pull request) fails if the skill names a tool or parameter or grows
+past its line budget.
 
 ## Server
 
@@ -29,10 +48,6 @@ page sends any request with Orbit scopes to `/connect/polaris`.
 
 ## Repository ownership and rollout
 
-This repository owns the Polaris connector packaging and client guidance.
-The shared MCP server, authentication, search and background workers
-remain in `talentpluto/webapp`; do not copy those services into this plugin.
-
-Connector guidance follows the live tool catalog: the agent searches with the
-open search tools under one `searchId` per search and saves with `save_results`
-([webapp#2923](https://github.com/talentpluto/webapp/pull/2923)).
+This repository owns the Polaris connector packaging only. The shared MCP
+server, its guidance for agents, authentication, search and background
+workers remain in `talentpluto/webapp`; do not copy them into this plugin.
