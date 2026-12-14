@@ -21,7 +21,7 @@ to the same people as the website.
 From Claude or Codex you can also tell Polaris about yourself (your agent
 shows you what it will share first), see what Polaris remembers, answer intro
 requests, update your profile and public page, import your LinkedIn
-connections, draft Gmail messages, and read your conversation with Polaris.
+connections, send an email you approve from your own Gmail, and read your conversation with Polaris.
 
 ## Install
 
